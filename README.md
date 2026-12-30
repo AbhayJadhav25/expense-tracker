@@ -1,61 +1,227 @@
-# Expense Tracker
-A full stack app to record personal expenses and see where the money goes.
+# Full Stack Expense Tracker
+
+A full-stack web application that allows users to manage their daily expenses, track spending and visualise category-wise expense distribution through an interactive dashboard.
 
 ## Features
-Signup, login, logout; add, edit, delete own expenses; totals, highest and recent expenses; category pie chart; responsive layout. Amounts are in INR (change `frontend/src/components/format.js`).
 
-## Stack
-React, Vite, React Router, Recharts, Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs.
+### Authentication
+- User registration and login.
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Protected application routes.
 
-## Structure
-    backend/   models/ routes/ middleware/ server.js test.js .env.example
-    frontend/  src/{components,pages,services,context} index.html vite.config.js
-    setup.bat  README.md  .gitignore
+### Expense Management
+- Add new expenses with category, amount and comments.
+- View all expenses in a structured table.
+- Edit existing expenses.
+- Delete expenses with confirmation.
+- Display the latest expenses first.
+- Track expense creation and update timestamps.
+
+### Dashboard and Visualisation
+- Total expense calculation.
+- Transaction count.
+- Highest expense.
+- Recent expense records.
+- Interactive category-wise expense distribution pie chart.
+
+### Security
+- Passwords are stored as hashes.
+- Protected API endpoints.
+- Users can access and manage only their own expenses.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Frontend | React.js, Vite |
+| Styling | CSS3 |
+| Backend | Node.js, Express.js |
+| Database | MongoDB |
+| ODM | Mongoose |
+| Authentication | JWT |
+| Password Hashing | bcryptjs |
+| Data Visualisation | Recharts |
+| API Communication | Fetch API |
+
+## Project Structure
+
+```text
+expense-tracker/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── ...
+│   ├── public/
+│   └── package.json
+│
+├── backend/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── server.js
+│   ├── .env.example
+│   └── package.json
+│
+├── setup.bat
+├── README.md
+└── .gitignore
+```
+
+*Update this structure to match the actual project.*
 
 ## Prerequisites
-Node.js 18+ with npm, and MongoDB Community Server (or a MongoDB Atlas URI).
 
-## Install (Windows CMD, from the project folder)
-    setup.bat
+Make sure the following are installed:
 
-## Environment (`backend\.env`)
-`PORT` (default 5000; also update `vite.config.js` if changed), `MONGO_URI`, `JWT_SECRET` (setup.bat generates one). To do it by hand: `copy backend\.env.example backend\.env` and fill in a long random secret.
+- Node.js
+- npm
+- MongoDB Community Server
+- Git
 
-## Run
-Start MongoDB (run CMD as administrator): `net start MongoDB`
+## Installation and Setup
 
-Backend:
+### 1. Clone the repository
 
-    cd backend
-    npm start
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd expense-tracker
+```
 
-Frontend, in a second CMD window:
+### 2. Run the setup script
 
-    cd frontend
-    npm run dev
+On Windows, execute:
 
-Open http://localhost:5173
+```cmd
+setup.bat
+```
 
-## API
-Expense routes need `Authorization: Bearer <token>`.
+Alternatively, install dependencies manually:
 
-| Method and path | Body | Result |
-|---|---|---|
-| POST /api/auth/signup | name, email, password, confirmPassword | 201, 400, 409 |
-| POST /api/auth/login | email, password | token; 400, 401 |
-| GET /api/expenses | | own expenses, newest first |
-| POST /api/expenses | category, amount, comments? | 201, 400 |
-| PUT /api/expenses/:id | category, amount, comments? | 200, 400, 404 |
-| DELETE /api/expenses/:id | | 200, 404 |
-| GET /api/expenses/summary | | total, count, highest, recent, byCategory |
+```cmd
+cd backend
+npm install
 
-## Authentication workflow
-Passwords are hashed with bcrypt. Login returns a JWT valid for 1 day, kept in localStorage and sent as a Bearer header. A 401 or Log out clears it. localStorage is simple but readable by injected scripts; use HttpOnly cookies in production.
+cd ../frontend
+npm install
+```
 
-## Expense workflow
-The form creates or updates a record, delete asks for confirmation, and the dashboard reloads after each change. Every query filters by the logged-in user.
+### 3. Configure environment variables
+
+Create a `.env` file inside the backend directory using `.env.example` as a reference.
+
+Example:
+
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/expense_tracker
+JWT_SECRET=your_secure_secret
+```
+
+Do not commit your actual `.env` file or expose secret values.
+
+### 4. Start MongoDB
+
+Ensure your local MongoDB service is running before starting the backend.
+
+### 5. Start the backend
+
+Open a terminal:
+
+```cmd
+cd backend
+npm start
+```
+
+If your backend uses a different start script, use the command defined in its package.json.
+
+### 6. Start the frontend
+
+## Authentication Workflow
+1. Signup validates the details and saves a hashed password.
+2. Login verifies the password and returns a JWT valid for 1 day.
+3. The frontend stores the token and sends it with protected requests.
+4. Logout, or an expired token, returns the user to the login page.
+
+## Expense Workflow
+1. The user adds or edits an expense using the form.
+2. The backend validates it and saves it to MongoDB.
+3. Deleting asks for confirmation first.
+4. The dashboard, table and chart reload after each change.
 
 ## Testing
-With the backend running, in another window: `cd backend` then `npm test`. It leaves two test users in the database, so use a development database.
+With the backend running, open another terminal:
 
-Manual checks: log out and open `/` (should show login); add, edit, delete and watch the chart; narrow the browser to phone width; check the browser console.
+```cmd
+cd backend
+npm test
+```
+
+This runs API tests for authentication, CRUD, sorting, timestamps,
+data isolation and summary totals. It creates two test users.
+
+## API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/signup` | Register a new user |
+| POST | `/api/auth/login` | Authenticate a user |
+
+### Expense Management
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/expenses` | Add an expense |
+| GET | `/api/expenses` | Retrieve expenses |
+| PUT | `/api/expenses/:id` | Update an expense |
+| DELETE | `/api/expenses/:id` | Delete an expense |
+
+### Dashboard
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/expenses/summary` | Retrieve expense summary |
+
+Protected endpoints require a valid JWT in the Authorization header:
+
+```text
+Authorization: Bearer YOUR_TOKEN
+```
+
+## Testing
+
+The application was tested for the following operations:
+
+- User registration and login.
+- Authentication and protected routes.
+- Adding expenses.
+- Viewing expense records.
+- Editing expenses.
+- Deleting expenses.
+- Latest-first expense sorting.
+- Dashboard calculations.
+- Category-wise pie chart updates.
+- User-specific expense access.
+
+## Future Enhancements
+
+- Monthly and yearly expense reports.
+- Date-range filtering.
+- Expense export to CSV or PDF.
+- Budget management.
+- Improved analytics and reporting.
+
+## Author
+
+Abhay Santosh Jadhav
+
+GitHub: https://github.com/AbhayJadhav25/expense-tracker
+
+---
+
+Developed as a Full Stack Expense Tracker project to demonstrate frontend development, backend API development, database integration and authentication.
