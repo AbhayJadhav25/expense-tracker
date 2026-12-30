@@ -71,8 +71,6 @@ expense-tracker/
 └── .gitignore
 ```
 
-*Update this structure to match the actual project.*
-
 ## Prerequisites
 
 Make sure the following are installed:
@@ -136,8 +134,6 @@ cd backend
 npm start
 ```
 
-If your backend uses a different start script, use the command defined in its package.json.
-
 ### 6. Start the frontend
 
 ## Authentication Workflow
@@ -189,9 +185,6 @@ data isolation and summary totals. It creates two test users.
 
 Protected endpoints require a valid JWT in the Authorization header:
 
-```text
-Authorization: Bearer YOUR_TOKEN
-```
 
 ## Testing
 
